@@ -37,6 +37,9 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Test.Api.Internal
         };
         public static readonly TestFile FourPagesDocx = new TestFile("four-pages.docx", "WordProcessing/");
         public static readonly TestFile OneNote = new TestFile("sample.one", "Note/");
+        public static readonly TestFile EmailWithAttachments = new TestFile("with-attachments.msg", "Email/");
+        public static readonly TestFile PptxWithNotes = new TestFile("with-notes.pptx", "Presentation/");
+        public static readonly TestFile DwgThreeLayouts = new TestFile("three-layouts-with-layers.dwg", "Cad/");
 
         public static IEnumerable<TestFile> TestFilesList
         {
@@ -46,6 +49,9 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Test.Api.Internal
                 yield return PasswordProtectedDocx;
                 yield return FourPagesDocx;
                 yield return OneNote;
+                yield return EmailWithAttachments;
+                yield return PptxWithNotes;
+                yield return DwgThreeLayouts;
             }
         }
     }

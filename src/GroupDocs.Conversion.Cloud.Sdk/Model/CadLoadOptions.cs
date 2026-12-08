@@ -39,6 +39,29 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
     public class CadLoadOptions : LoadOptions 
     {                       
         /// <summary>
+        /// Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+        /// </summary>
+        /// <value>Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum LayoutScopeEnum
+        { 
+            /// <summary>
+            /// Enum Both for "Both"
+            /// </summary>            
+            Both,
+            
+            /// <summary>
+            /// Enum Model for "Model"
+            /// </summary>            
+            Model,
+            
+            /// <summary>
+            /// Enum Layouts for "Layouts"
+            /// </summary>            
+            Layouts            
+        }
+
+        /// <summary>
         /// A type of drawing.
         /// </summary>
         /// <value>A type of drawing.</value>
@@ -55,6 +78,11 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
             /// </summary>            
             UseObjectColor            
         }
+
+        /// <summary>
+        /// Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+        /// </summary>
+        public LayoutScopeEnum? LayoutScope { get; set; }
 
         /// <summary>
         /// A type of drawing.
@@ -85,6 +113,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
           var sb = new StringBuilder();
           sb.Append("class CadLoadOptions {\n");
           sb.Append("  LayoutNames: ").Append(this.LayoutNames).Append("\n");
+          sb.Append("  LayoutScope: ").Append(this.LayoutScope).Append("\n");
           sb.Append("  DrawType: ").Append(this.DrawType).Append("\n");
           sb.Append("  DrawColor: ").Append(this.DrawColor).Append("\n");
           sb.Append("  BackgroundColor: ").Append(this.BackgroundColor).Append("\n");

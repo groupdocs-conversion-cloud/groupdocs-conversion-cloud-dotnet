@@ -39,6 +39,34 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
     public class EmailLoadOptions : LoadOptions 
     {                       
         /// <summary>
+        /// Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+        /// </summary>
+        /// <value>Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum PageLayoutEnum
+        { 
+            /// <summary>
+            /// Enum None for "None"
+            /// </summary>            
+            None,
+            
+            /// <summary>
+            /// Enum ScaleToPageWidth for "ScaleToPageWidth"
+            /// </summary>            
+            ScaleToPageWidth,
+            
+            /// <summary>
+            /// Enum ScaleToPageHeight for "ScaleToPageHeight"
+            /// </summary>            
+            ScaleToPageHeight            
+        }
+
+        /// <summary>
+        /// Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+        /// </summary>
+        public PageLayoutEnum? PageLayout { get; set; }
+
+        /// <summary>
         /// Defines whether need to keep original date header string in mail message when saving or not (Default value is true)
         /// </summary>  
         public bool? PreserveOriginalDate { get; set; }
@@ -109,6 +137,11 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         public Dictionary<string, string> FontSubstitutes { get; set; }
 
         /// <summary>
+        /// When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
+        /// </summary>  
+        public bool? MergeAttachments { get; set; }
+
+        /// <summary>
         /// Get the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -130,6 +163,8 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
           sb.Append("  DisplayHeader: ").Append(this.DisplayHeader).Append("\n");
           sb.Append("  DefaultFont: ").Append(this.DefaultFont).Append("\n");
           sb.Append("  FontSubstitutes: ").Append(this.FontSubstitutes).Append("\n");
+          sb.Append("  MergeAttachments: ").Append(this.MergeAttachments).Append("\n");
+          sb.Append("  PageLayout: ").Append(this.PageLayout).Append("\n");
           sb.Append("}\n");
           return sb.ToString();
         }

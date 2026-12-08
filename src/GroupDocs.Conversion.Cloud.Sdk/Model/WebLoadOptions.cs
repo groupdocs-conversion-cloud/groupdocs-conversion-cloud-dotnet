@@ -105,7 +105,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         public string Encoding { get; set; }
 
         /// <summary>
-        /// If true all external resource will not be loading
+        /// If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.
         /// </summary>  
         public bool? SkipExternalResources { get; set; }
 

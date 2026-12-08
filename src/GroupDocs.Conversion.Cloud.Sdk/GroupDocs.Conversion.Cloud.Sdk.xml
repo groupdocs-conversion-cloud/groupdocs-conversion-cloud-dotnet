@@ -1162,6 +1162,27 @@
             Options for loading CAD documents
             </summary>  
         </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.LayoutScopeEnum">
+            <summary>
+            Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+            </summary>
+            <value>Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.</value>
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.LayoutScopeEnum.Both">
+            <summary>
+            Enum Both for "Both"
+            </summary>            
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.LayoutScopeEnum.Model">
+            <summary>
+            Enum Model for "Model"
+            </summary>            
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.LayoutScopeEnum.Layouts">
+            <summary>
+            Enum Layouts for "Layouts"
+            </summary>            
+        </member>
         <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.DrawTypeEnum">
             <summary>
             A type of drawing.
@@ -1177,6 +1198,11 @@
             <summary>
             Enum UseObjectColor for "UseObjectColor"
             </summary>            
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.LayoutScope">
+            <summary>
+            Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+            </summary>
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.CadLoadOptions.DrawType">
             <summary>
@@ -1444,6 +1470,38 @@
             </summary>
             <returns>String presentation of the object</returns>
         </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangConvertOptions">
+            <summary>
+            Options for conversion to DocLang: bare DocLang markup (dclg) or a DocLang archive with pictures (dclx). DocLang describes the document structure and text for LLM and RAG pipelines. Watermarks are not supported.
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangConvertOptions.IncludeLocations">
+            <summary>
+            Write where each element is on its page. Default: true
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangConvertOptions.IncludePageImages">
+            <summary>
+            Add a picture of every page to the archive. Only for dclx: requesting page pictures with dclg fails the request. Default: false
+            </summary>  
+        </member>
+        <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangConvertOptions.ToString">
+            <summary>
+            Get the string presentation of the object
+            </summary>
+            <returns>String presentation of the object</returns>
+        </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangLoadOptions">
+            <summary>
+            Options for loading DocLang documents: bare DocLang markup (dclg) or a DocLang archive (dclx). Input must be DocLang 0.9. External resources a DocLang document names are never loaded.
+            </summary>  
+        </member>
+        <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.DocLangLoadOptions.ToString">
+            <summary>
+            Get the string presentation of the object
+            </summary>
+            <returns>String presentation of the object</returns>
+        </member>
         <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.DocumentMetadata">
             <summary>
             Contains a document metadata 
@@ -1690,6 +1748,32 @@
             Options for loading Email documents
             </summary>  
         </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PageLayoutEnum">
+            <summary>
+            Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+            </summary>
+            <value>Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None</value>
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PageLayoutEnum.None">
+            <summary>
+            Enum None for "None"
+            </summary>            
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PageLayoutEnum.ScaleToPageWidth">
+            <summary>
+            Enum ScaleToPageWidth for "ScaleToPageWidth"
+            </summary>            
+        </member>
+        <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PageLayoutEnum.ScaleToPageHeight">
+            <summary>
+            Enum ScaleToPageHeight for "ScaleToPageHeight"
+            </summary>            
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PageLayout">
+            <summary>
+            Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+            </summary>
+        </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.PreserveOriginalDate">
             <summary>
             Defines whether need to keep original date header string in mail message when saving or not (Default value is true)
@@ -1758,6 +1842,11 @@
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.FontSubstitutes">
             <summary>
             List of font substitutes.
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.MergeAttachments">
+            <summary>
+            When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
             </summary>  
         </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.EmailLoadOptions.ToString">
@@ -2020,6 +2109,11 @@
             Options for loading Finance documents
             </summary>  
         </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.FinanceLoadOptions.SkipExternalResources">
+            <summary>
+            If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+            </summary>  
+        </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.FinanceLoadOptions.ToString">
             <summary>
             Get the string presentation of the object
@@ -2256,6 +2350,22 @@
             </summary>  
         </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.LoadOptions.ToString">
+            <summary>
+            Get the string presentation of the object
+            </summary>
+            <returns>String presentation of the object</returns>
+        </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.MarkdownConvertOptions">
+            <summary>
+            Markdown convert options
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.MarkdownConvertOptions.ExportImagesAsBase64">
+            <summary>
+            If true, images are embedded in the Markdown as base64 data URIs. If false, each image is returned or stored as a separate file next to the Markdown file, named \"&lt;document name&gt;-image&lt;N&gt;.&lt;type&gt;\", for example \"report-image1.png\", and the Markdown links to it by that name. Default: true
+            </summary>  
+        </member>
+        <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.MarkdownConvertOptions.ToString">
             <summary>
             Get the string presentation of the object
             </summary>
@@ -3075,7 +3185,7 @@
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.PersonalStorageLoadOptions.Depth">
             <summary>
-            Controls how many levels in depth to perform conversion
+            How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.
             </summary>  
         </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.PersonalStorageLoadOptions.ToString">
@@ -3631,6 +3741,37 @@
             </summary>
             <returns>String presentation of the object</returns>
         </member>
+        <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions">
+            <summary>
+            Options for loading SVG and SVGZ documents
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions.MinimumWidth">
+            <summary>
+            Minimum width of the rendered image when converting to raster formats. Default: 800
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions.MinimumHeight">
+            <summary>
+            Minimum height of the rendered image when converting to raster formats. Default: 600
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions.CropToContentBounds">
+            <summary>
+            Crop the SVG bounding box to the content bounds before conversion. Default: false
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions.SkipExternalResources">
+            <summary>
+            If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+            </summary>  
+        </member>
+        <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.SvgLoadOptions.ToString">
+            <summary>
+            Get the string presentation of the object
+            </summary>
+            <returns>String presentation of the object</returns>
+        </member>
         <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.ThreeDConvertOptions">
             <summary>
             Options for to 3d conversion
@@ -3645,6 +3786,11 @@
         <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.ThreeDLoadOptions">
             <summary>
             Options for loading 3d documents
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.ThreeDLoadOptions.SkipExternalResources">
+            <summary>
+            If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
             </summary>  
         </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.ThreeDLoadOptions.ToString">
@@ -3906,6 +4052,11 @@
             Specifies the zoom level in percentage. Default is 100.
             </summary>  
         </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WebConvertOptions.SlideShow">
+            <summary>
+            Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false
+            </summary>  
+        </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.WebConvertOptions.ToString">
             <summary>
             Get the string presentation of the object
@@ -3981,7 +4132,7 @@
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WebLoadOptions.SkipExternalResources">
             <summary>
-            If true all external resource will not be loading
+            If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.
             </summary>  
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WebLoadOptions.UsePdf">
@@ -4028,9 +4179,9 @@
         </member>
         <member name="T:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.PdfRecognitionModeEnum">
             <summary>
-            Recognition mode when converting from pdf
+            Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
             </summary>
-            <value>Recognition mode when converting from pdf</value>
+            <value>Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.</value>
         </member>
         <member name="F:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.PdfRecognitionModeEnum.Textbox">
             <summary>
@@ -4161,7 +4312,7 @@
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.PdfRecognitionMode">
             <summary>
-            Recognition mode when converting from pdf
+            Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
             </summary>
         </member>
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.PageSize">
@@ -4202,6 +4353,11 @@
         <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.RtfOptions">
             <summary>
             RTF specific convert options
+            </summary>  
+        </member>
+        <member name="P:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.MarkdownOptions">
+            <summary>
+            Markdown specific convert options
             </summary>  
         </member>
         <member name="M:GroupDocs.Conversion.Cloud.Sdk.Model.WordProcessingConvertOptions.ToString">

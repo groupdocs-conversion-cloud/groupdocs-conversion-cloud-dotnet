@@ -59,6 +59,11 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         public int? Zoom { get; set; }
 
         /// <summary>
+        /// Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false
+        /// </summary>  
+        public bool? SlideShow { get; set; }
+
+        /// <summary>
         /// Get the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -70,6 +75,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
           sb.Append("  FixedLayout: ").Append(this.FixedLayout).Append("\n");
           sb.Append("  FixedLayoutShowBorders: ").Append(this.FixedLayoutShowBorders).Append("\n");
           sb.Append("  Zoom: ").Append(this.Zoom).Append("\n");
+          sb.Append("  SlideShow: ").Append(this.SlideShow).Append("\n");
           sb.Append("}\n");
           return sb.ToString();
         }

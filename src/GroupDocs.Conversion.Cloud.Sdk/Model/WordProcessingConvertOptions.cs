@@ -39,9 +39,9 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
     public class WordProcessingConvertOptions : ConvertOptions 
     {                       
         /// <summary>
-        /// Recognition mode when converting from pdf
+        /// Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
         /// </summary>
-        /// <value>Recognition mode when converting from pdf</value>
+        /// <value>Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum PdfRecognitionModeEnum
         { 
@@ -178,7 +178,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         }
 
         /// <summary>
-        /// Recognition mode when converting from pdf
+        /// Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
         /// </summary>
         public PdfRecognitionModeEnum? PdfRecognitionMode { get; set; }
 
@@ -223,6 +223,11 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         public RtfConvertOptions RtfOptions { get; set; }
 
         /// <summary>
+        /// Markdown specific convert options
+        /// </summary>  
+        public MarkdownConvertOptions MarkdownOptions { get; set; }
+
+        /// <summary>
         /// Get the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -239,6 +244,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
           sb.Append("  PageSize: ").Append(this.PageSize).Append("\n");
           sb.Append("  PageOrientation: ").Append(this.PageOrientation).Append("\n");
           sb.Append("  RtfOptions: ").Append(this.RtfOptions).Append("\n");
+          sb.Append("  MarkdownOptions: ").Append(this.MarkdownOptions).Append("\n");
           sb.Append("}\n");
           return sb.ToString();
         }

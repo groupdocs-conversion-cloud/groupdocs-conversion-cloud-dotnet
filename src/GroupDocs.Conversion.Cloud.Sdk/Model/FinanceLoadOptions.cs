@@ -39,6 +39,11 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
     public class FinanceLoadOptions : LoadOptions 
     {                       
         /// <summary>
+        /// If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+        /// </summary>  
+        public bool? SkipExternalResources { get; set; }
+
+        /// <summary>
         /// Get the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -46,6 +51,7 @@ namespace GroupDocs.Conversion.Cloud.Sdk.Model
         {
           var sb = new StringBuilder();
           sb.Append("class FinanceLoadOptions {\n");
+          sb.Append("  SkipExternalResources: ").Append(this.SkipExternalResources).Append("\n");
           sb.Append("}\n");
           return sb.ToString();
         }
